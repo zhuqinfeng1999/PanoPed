@@ -1,33 +1,32 @@
 <div align="center">
 
-# PanoPed 🌐
+<a href="https://zhuqinfeng1999.github.io/PanoPed/"><img src="assets/cover.svg" alt="PanoPed — Beyond Bounding Boxes for Sim-to-Real Panoramic Pedestrian Tracking" width="100%"></a>
 
-### PanoPed: Beyond Bounding Boxes for Sim-to-Real Panoramic Pedestrian Tracking
+### Beyond Bounding Boxes for Sim-to-Real Panoramic Pedestrian Tracking
 
-**Qinfeng Zhu¹˒² · Weiguang Zhao²˒³ · Yunxi Jiang⁴ · Anh Nguyen² · Lei Fan¹**
+**[Qinfeng Zhu](https://zhuqinfeng1999.github.io/)¹˒² · Weiguang Zhao²˒³ · Yunxi Jiang⁴ · Anh Nguyen² · Lei Fan¹**
 
 <sub>¹ Xi'an Jiaotong-Liverpool University · ² University of Liverpool · ³ Duke Kunshan University · ⁴ CNRS</sub>
 
-Official repository for **“PanoPed: Beyond Bounding Boxes for Sim-to-Real Panoramic Pedestrian Tracking”**: the PanoPed-S and PanoPed-R benchmarks, the Sextant localization readout, release instructions, and evaluation protocols.
-
-**Fixed cameras · Quadrupeds · Drones · Native spherical localization**
-
-<p align="center">
-  <a href="#dataset-at-a-glance"><img alt="PanoPed-S: 60 sequences" src="https://img.shields.io/badge/PanoPed--S-60%20sequences-18A98C?style=flat-square"></a>
-  <a href="#dataset-at-a-glance"><img alt="PanoPed-R: 5 sequences" src="https://img.shields.io/badge/PanoPed--R-5%20sequences-4774BC?style=flat-square"></a>
-  <a href="#sextant"><img alt="Sextant: 34,692 parameters" src="https://img.shields.io/badge/Sextant-34%2C692%20params-8C66C8?style=flat-square"></a>
-  <a href="assets/intro.mp4"><img alt="Video introduction" src="https://img.shields.io/badge/Video-Introduction-E59A55?style=flat-square"></a>
+<p>
+  <a href="https://arxiv.org/abs/2610.08826"><img alt="Read paper on arXiv: 2610.08826" src="https://img.shields.io/badge/arXiv-2610.08826-527f86?style=flat-square"></a>
+  <a href="https://zhuqinfeng1999.github.io/PanoPed/"><img alt="Explore the project website" src="https://img.shields.io/badge/Project-Website-285966?style=flat-square"></a>
+  <a href="https://arxiv.org/pdf/2610.08826"><img alt="Read the paper PDF" src="https://img.shields.io/badge/Paper-PDF-526273?style=flat-square"></a>
+  <a href="#citation-and-contact"><img alt="Cite this work" src="https://img.shields.io/badge/Cite-BibTeX-897150?style=flat-square"></a>
 </p>
 
-[**Project page**](https://zhuqinfeng1999.github.io/PanoPed/) · [**Video introduction**](assets/intro.mp4) · [**Dataset downloads**](#download-datasets) · [**Data licenses**](#data-licenses)
+[**Read the paper ↗**](https://arxiv.org/abs/2610.08826) &nbsp; · &nbsp; [**Explore the project ↗**](https://zhuqinfeng1999.github.io/PanoPed/) &nbsp; · &nbsp; [**Watch the film ↗**](https://zhuqinfeng1999.github.io/PanoPed/#overview) &nbsp; · &nbsp; [**Get the data ↓**](#download-datasets)
 
-<img src="assets/gallery.jpg" alt="PanoPed synthetic fixed and moving-camera panoramas, with consented real scenes and automatic visible-support overlays" width="100%">
+Full-sphere pedestrian tracking across **fixed cameras, quadrupeds and drones**.<br>
+A sim-to-real benchmark and a lightweight **Sextant** readout for native spherical localization.
 
-<sub>Synthetic fixed, quadruped and drone views above; consented real scenes below. Real colored support regions are automatic box-prompted predictions, not manually painted masks.</sub>
+<a href="https://zhuqinfeng1999.github.io/PanoPed/#datasets"><img src="assets/gallery.jpg" alt="PanoPed synthetic fixed and moving-camera panoramas, with consented real scenes and automatic visible-support overlays" width="100%"></a>
+
+<sub>Synthetic fixed, quadruped and drone views above; consented real scenes below.<br>Real colored support regions are automatic box-prompted predictions, not manually painted masks.</sub>
 
 </div>
 
-> **Public release:** The [project page](https://zhuqinfeng1999.github.io/PanoPed/) and this repository are public. Dataset access links, formats and release instructions are listed below. The linked data releases have **research-only licenses distinct from the repository code license**.
+> **Paper available:** [arXiv:2610.08826](https://arxiv.org/abs/2610.08826) · [PDF](https://arxiv.org/pdf/2610.08826). Explore the [project website](https://zhuqinfeng1999.github.io/PanoPed/) for the video, scene library and method overview. Dataset releases have **research-only licenses distinct from the repository code license**.
 
 ## Start here
 
@@ -99,6 +98,9 @@ Unpack the R release according to its own `README.md`, preserve the release dire
 
 ## Dataset layout and annotations
 
+<details>
+<summary><strong>File trees, annotation levels and units — expand the technical reference</strong></summary>
+
 ### 🟢 PanoPed-S v1.0.0
 
 The frozen split is **44 TRAIN / 8 VAL / 8 TEST sequences**, each 1,800 frames at 30 fps. Most frames are 2048 × 1024; four fixed TEST sequences are 3840 × 1920. Read each `seqinfo.ini`/`meta.json`, rather than assuming one resolution.
@@ -163,6 +165,8 @@ PanoPed-R-Support-Auto-v0.1/
 
 Each gzip JSONL record represents an original object-frame and includes `sequence`, one-based `frame`, `id`, `mask_rle`, `native_support`, quality/failure fields, `usable_for_training`, and source hashes. Support-Auto `native_support` angles are **degrees**. A failed/zero-visible record has null support and a failure reason; absence is unknown, not background. Held-out labels are for scoring only, never fold training or model selection.
 
+</details>
+
 **Geometry warning:** S mask-derived L1 (degrees), R Box-fit L1 (radians, oriented/asymmetric), and R Support-Auto L1 (degrees, automatic) are not interchangeable. ERP horizontal coordinates are periodic. For ERP size `W×H`, pixel-center longitude and latitude are `2π(x+0.5)/W−π` and `π/2−π(y+0.5)/H`; planar IoU is not native spherical-region IoU.
 
 ## Sextant
@@ -190,7 +194,7 @@ panoped-sextant apply --bank /path/to/prediction_bank.npz \
   --output /path/to/prediction_native.npz
 ```
 
-This package exposes the readout and a framework-neutral bank interface; MOTIP/HAT, upstream detector weights and benchmark RGB are **not** included. The experiment-specific bank exporter and frozen checkpoint manifests still need a clean release adapter, so this private draft is not advertised as one-command reproduction of every paper table.
+This package exposes the readout and a framework-neutral bank interface; MOTIP/HAT, upstream detector weights and benchmark RGB are **not** included. The experiment-specific bank exporter and frozen checkpoint manifests still need a clean release adapter; this release is not a one-command reproduction of every paper table. See the [paper](https://arxiv.org/abs/2610.08826) for the complete experimental setup and the [project overview](https://zhuqinfeng1999.github.io/PanoPed/#method) for the architecture.
 
 ## Integration contract
 
@@ -221,7 +225,7 @@ Use the same frozen region evaluator and all 19 IoU thresholds for a paired comp
 
 ▶️ [Watch the 59-second video introduction](assets/intro.mp4). Its opening drone takeoff and quadruped walk are traceable **third-person UE re-renders**, not frames from the released tracking sequences. Released ERP RGB and annotations follow; real footage begins with the multi-level R-03 plaza. The title and closing cards show the project page and repository URLs. The instrumental track is code-synthesized for this preview.
 
-![Synthetic and real dataset gallery](assets/gallery.jpg)
+[![Real panoramic examples with automatic visible-support overlays](assets/real_overview.jpg)](https://zhuqinfeng1999.github.io/PanoPed/#scenes)
 
 The real examples are consented research footage. Automatic Support-Auto overlays are identified as predictions. Video and gallery do not replace the release manifests or full evaluation protocol.
 
@@ -253,4 +257,22 @@ PanoPed/
 
 ## Citation and contact
 
-The arXiv identifier is pending. Please cite the paper once posted; until then identify the dataset name and release version. For research or permissions questions, contact [Lei Fan](mailto:lei.fan@xjtlu.edu.cn). Visit the [project page](https://zhuqinfeng1999.github.io/PanoPed/) for an overview and video introduction.
+If you use PanoPed or Sextant, please cite the [paper](https://arxiv.org/abs/2610.08826) and identify the dataset name and release version. [Download the BibTeX file](assets/panoped.bib), or use GitHub's **Cite this repository** entry.
+
+```bibtex
+@article{zhu2026panoped,
+  title={PanoPed: Beyond Bounding Boxes for Sim-to-Real Panoramic Pedestrian Tracking},
+  author={Zhu, Qinfeng and Zhao, Weiguang and Jiang, Yunxi and Nguyen, Anh and Fan, Lei},
+  journal={arXiv preprint arXiv:2610.08826},
+  year={2026},
+  eprint={2610.08826},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  doi={10.48550/arXiv.2610.08826},
+  url={https://arxiv.org/abs/2610.08826}
+}
+```
+
+For research or permissions questions, contact [Lei Fan](mailto:lei.fan@xjtlu.edu.cn).
+
+<p align="center"><strong><a href="https://zhuqinfeng1999.github.io/PanoPed/">Explore PanoPed: video, scenes and benchmark overview ↗</a></strong><br><sub><a href="https://arxiv.org/abs/2610.08826">Read the paper</a> · <a href="https://arxiv.org/pdf/2610.08826">Open PDF</a> · <a href="https://zhuqinfeng1999.github.io/">Qinfeng Zhu's research homepage</a></sub></p>
