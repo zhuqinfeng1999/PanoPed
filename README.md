@@ -2,7 +2,9 @@
 
 <a href="https://zhuqinfeng1999.github.io/PanoPed/"><img src="assets/cover.svg" alt="PanoPed — Beyond Bounding Boxes for Sim-to-Real Panoramic Pedestrian Tracking" width="100%"></a>
 
-### Beyond Bounding Boxes for Sim-to-Real Panoramic Pedestrian Tracking
+<h1>Beyond Bounding Boxes</h1>
+
+<p><strong>Sim-to-Real Panoramic Pedestrian Tracking</strong></p>
 
 **[Qinfeng Zhu](https://zhuqinfeng1999.github.io/)¹˒² · Weiguang Zhao²˒³ · Yunxi Jiang⁴ · Anh Nguyen² · Lei Fan¹**
 
@@ -15,10 +17,9 @@
   <a href="#citation-and-contact"><img alt="Cite this work" src="https://img.shields.io/badge/Cite-BibTeX-897150?style=flat-square"></a>
 </p>
 
-[**Read the paper ↗**](https://arxiv.org/abs/2610.08826) &nbsp; · &nbsp; [**Explore the project ↗**](https://zhuqinfeng1999.github.io/PanoPed/) &nbsp; · &nbsp; [**Watch the film ↗**](https://zhuqinfeng1999.github.io/PanoPed/#overview) &nbsp; · &nbsp; [**Get the data ↓**](#download-datasets)
+[Watch the 59-second film ↗](https://zhuqinfeng1999.github.io/PanoPed/#overview) &nbsp; / &nbsp; [Browse the scene library ↗](https://zhuqinfeng1999.github.io/PanoPed/#scenes)
 
-Full-sphere pedestrian tracking across **fixed cameras, quadrupeds and drones**.<br>
-A sim-to-real benchmark and a lightweight **Sextant** readout for native spherical localization.
+Full-sphere pedestrian tracking across **fixed cameras, quadrupeds and drones**, with a lightweight **Sextant** readout for native spherical localization.
 
 <a href="https://zhuqinfeng1999.github.io/PanoPed/#datasets"><img src="assets/gallery.jpg" alt="PanoPed synthetic fixed and moving-camera panoramas, with consented real scenes and automatic visible-support overlays" width="100%"></a>
 
@@ -26,40 +27,38 @@ A sim-to-real benchmark and a lightweight **Sextant** readout for native spheric
 
 </div>
 
-> **Paper available:** [arXiv:2610.08826](https://arxiv.org/abs/2610.08826) · [PDF](https://arxiv.org/pdf/2610.08826). Explore the [project website](https://zhuqinfeng1999.github.io/PanoPed/) for the video, scene library and method overview. Dataset releases have **research-only licenses distinct from the repository code license**.
+<a name="start-here"></a>
 
-## Start here
+<p align="center"><a href="#benchmark"><strong>Benchmark</strong></a> &nbsp; / &nbsp; <a href="#download-datasets"><strong>Data access</strong></a> &nbsp; / &nbsp; <a href="#sextant"><strong>Method</strong></a> &nbsp; / &nbsp; <a href="#evaluation-protocols"><strong>Evaluation</strong></a> &nbsp; / &nbsp; <a href="#data-licenses"><strong>License</strong></a> &nbsp; / &nbsp; <a href="#citation-and-contact"><strong>Citation</strong></a></p>
 
-| Your task | Jump to this README section |
+<a name="benchmark"></a>
+<a name="highlights"></a>
+
+## 01 · Benchmark
+
+**One full-sphere tracking benchmark, from simulation to real scenes.** PanoPed pairs synthetic fixed, quadruped and drone viewpoints with consented real recordings. Sextant adds a lightweight, **34,692-parameter** localization readout to a frozen tracker.
+
+<a name="dataset-at-a-glance"></a>
+
+| Dataset & release | Coverage & supervision |
 |:---|:---|
-| 📥 Get the dataset without unnecessary depth/instance archives | [Download datasets](#download-datasets) |
-| 🗂️ Understand files, units and annotation levels | [Dataset layout and annotations](#dataset-layout-and-annotations) |
-| 🚀 Install and run the released Sextant module | [Quick start](#quick-start) |
-| 🔌 Integrate a frozen MOTIP or HAT tracker | [Integration contract](#integration-contract) |
-| 📊 Reproduce the three distinct evaluation protocols | [Evaluation protocols](#evaluation-protocols) |
-| 📜 Check permitted use and privacy obligations | [Data licenses](#data-licenses) |
-| 🎬 Watch a short introduction | [Video and gallery](#video-and-gallery) |
+| **[PanoPed-S](https://drive.google.com/drive/folders/1PjL8_KBVAmPNd1Zony2MQ9ogg1B7d2CR?usp=sharing)**<br><sub>Synthetic · v1.0.0</sub> | **60 sequences · 108,000 frames**<br>30 fixed / 18 quadruped / 12 drone<br><sub>Rendered masks → spherical visible support</sub> |
+| **[PanoPed-R](https://drive.google.com/drive/folders/1QYf_ocQALFYrwdfIa6g-bVwnnIQIXA9V?usp=sharing)**<br><sub>Real · v0.9.0</sub> | **5 sequences · 28,002 frames**<br>Fixed camera; 16,247 labeled frames in 3 sequences<br><sub>Reviewed human boxes → oriented spherical Box-fit</sub> |
+| **[R-Support-Auto](https://drive.google.com/drive/folders/1zpZPpaFzvKcGMS_wfT3lX-uariYtm4Cg?usp=sharing)**<br><sub>Annotation extension · v0.1</sub> | **3 labeled real sequences**<br>Automatic support labels; uses PanoPed-R RGB<br><sub>Box-prompted SAM2.1 masks → spherical visible support</sub> |
 
-## Highlights
+> **Keep the targets separate.** Support-Auto contains automatic mask predictions, not manual pixel-level ground truth, and does not replace R's original Box-fit leaderboard. Each release includes its own manifests and verification instructions.
 
-- **60 synthetic sequences:** 108,000 frames, with 30 fixed, 18 quadruped and 12 drone camera sequences.
-- **Five consented real sequences:** 28,002 frames in total; three sequences have 16,247 densely annotated frames.
-- **Two real targets kept separate:** the original human-box-derived **Box-fit** target and the auxiliary, automatically derived **Support-Auto** visible-support target.
-- **Sextant:** a 34,692-parameter final-location readout. In the reported PanoPed-S TEST comparison, the strongest ordinary MOTIP baseline rises from 47.30 to 49.49/49.47 HOTA for two Sextant seeds. A distinct source-only Support-Auto comparison improves same-stream HAT from 31.71 to 32.85 HOTA (seed 42). These are different trackers and targets, not one merged leaderboard.
+[View the benchmark on the project website ↗](https://zhuqinfeng1999.github.io/PanoPed/#datasets)
 
-## Dataset at a glance
+<a name="download-datasets"></a>
 
-| Download | Size and cameras | Evaluation target |
-|:---|:---|:---|
-| 🟢 [PanoPed-S v1.0.0](https://drive.google.com/drive/folders/1PjL8_KBVAmPNd1Zony2MQ9ogg1B7d2CR?usp=sharing) | 60 sequences · 108,000 frames<br>30 fixed · 18 quadruped · 12 drone | Rendered mask → spherical visible support |
-| 🔵 [PanoPed-R v0.9.0](https://drive.google.com/drive/folders/1QYf_ocQALFYrwdfIa6g-bVwnnIQIXA9V?usp=sharing) | 5 real fixed-camera sequences<br>28,002 frames · 16,247 labeled | Reviewed box → spherical **Box-fit** |
-| 🟠 [R-Support-Auto v0.1](https://drive.google.com/drive/folders/1zpZPpaFzvKcGMS_wfT3lX-uariYtm4Cg?usp=sharing) | Automatic annotation extension<br>3 labeled real sequences | Box-prompted SAM2.1 mask → spherical visible support |
+## 02 · Data Access
 
-**Support-Auto is not a replacement for R's original Box-fit leaderboard.** Its masks are automatic predictions, not manual pixel-level ground truth. All three release folders contain their own manifests and verification instructions.
+Download the releases above, then follow the verification steps below. Dataset releases have **research-only licenses distinct from the repository code license**; read [License & responsible use](#data-licenses) before accessing them.
 
-## Download datasets
+### Synthetic data · tracking-only profile
 
-### PanoPed-S: tracking-only profile
+<a name="panoped-s-tracking-only-profile"></a>
 
 For RGB tracking experiments, retrieve exactly **61 archives** (one core and one `rgb-labels` archive per sequence), plus `packages.json`, `packages.sha256` and `package_verification.json`. You do **not** need the optional `depth` or `instance` archives. Download and extract on your compute-server scratch/work disk.
 
@@ -84,24 +83,20 @@ python3 PanoPed-S/tools/verify_release.py PanoPed-S --profile training_required
 
 Each archive contains a common `PanoPed-S/` parent and must be extracted into the **same directory**. Delete archive copies only after SHA-256, extraction and release verification all pass; keep the extracted data and manifests. Choose the `complete` profile only if your work needs dense depth/instance rasters.
 
-### PanoPed-R and Support-Auto
+### Real data · original and auxiliary targets
+
+<a name="panoped-r-and-support-auto"></a>
 
 Unpack the R release according to its own `README.md`, preserve the release directory, then run its `tools/verify_release.py`. R includes `labeled/PanoPed-R-01`–`03`, `unlabeled/PanoPed-R-U01` and `U02`, and frozen LOSO split files. The separate Support-Auto extension provides `labels/PanoPed-R-0X.jsonl.gz`; verify its `checksums.sha256` and `release_validation.json`. Support-Auto needs R RGB for visualization or inference. Read `fold_access.json` before using auxiliary labels in LOSO training.
 
-| Folder | URL |
-|:---|:---|
-| PanoPed-S packages | [Google Drive](https://drive.google.com/drive/folders/1PjL8_KBVAmPNd1Zony2MQ9ogg1B7d2CR?usp=sharing) |
-| PanoPed-R packages | [Google Drive](https://drive.google.com/drive/folders/1QYf_ocQALFYrwdfIa6g-bVwnnIQIXA9V?usp=sharing) |
-| R-Support-Auto extension | [Google Drive](https://drive.google.com/drive/folders/1zpZPpaFzvKcGMS_wfT3lX-uariYtm4Cg?usp=sharing) |
-
 **Before accessing or redistributing any release, read and accept its own `LICENSE`.** The package folders are not a waiver of their access-control and consent conditions; verify sharing permissions before making this repository public.
 
-## Dataset layout and annotations
+### Dataset layout and annotations
 
 <details>
 <summary><strong>File trees, annotation levels and units — expand the technical reference</strong></summary>
 
-### 🟢 PanoPed-S v1.0.0
+#### PanoPed-S · v1.0.0
 
 The frozen split is **44 TRAIN / 8 VAL / 8 TEST sequences**, each 1,800 frames at 30 fps. Most frames are 2048 × 1024; four fixed TEST sequences are 3840 × 1920. Read each `seqinfo.ini`/`meta.json`, rather than assuming one resolution.
 
@@ -132,7 +127,7 @@ PanoPed-S/
 
 The `training_required` profile includes RGB, L0–L3 and metadata, but not optional dense depth/instance rasters. IDs are sequence-local and persist through occlusion. Synthetic visibility is a joint-support proxy; `visibility_ratio_raw` is diagnostic only. ERP pixel rays use pixel centers `(i+0.5,j+0.5)`; `mount_ignore` polygon membership uses integer pixel-center index coordinates and closed boundaries. The released `metadata/conventions.md` is authoritative.
 
-### 🔵 PanoPed-R v0.9.0
+#### PanoPed-R · v0.9.0
 
 All five sequences are gravity-aligned 3840 × 1920 ERP at 29.97 fps. The camera is fixed. One-based, six-digit frame names are used throughout.
 
@@ -149,7 +144,7 @@ PanoPed-R-v0.9.0/
 
 The three labeled sequences contain **5,486 / 6,416 / 4,345** frames. R L1 `gt_bfov.json` stores `frame`, `id`, `clon`, `clat`, `fov_h`, `fov_v`, `world_to_local`, `local_bounds`, visibility and flags. **R angles are radians**; keep orientation and asymmetric bounds. R L1 is fitted from reviewed **modal boxes**, not human masks. In L3, `conf=1` means scoreable and `conf=0` means ignore. Each labeled sequence is held out once in the three-fold LOSO protocol.
 
-### 🟠 PanoPed-R-Support-Auto v0.1
+#### PanoPed-R-Support-Auto · v0.1
 
 This separate, annotation-only release aligns to the three labeled R sequences. Human modal boxes prompt a frozen SAM2.1 Hiera-large image predictor; its automatic mask passes through the same support-domain operator used for S. Masks are **not** manually verified pixel labels.
 
@@ -169,7 +164,11 @@ Each gzip JSONL record represents an original object-frame and includes `sequenc
 
 **Geometry warning:** S mask-derived L1 (degrees), R Box-fit L1 (radians, oriented/asymmetric), and R Support-Auto L1 (degrees, automatic) are not interchangeable. ERP horizontal coordinates are periodic. For ERP size `W×H`, pixel-center longitude and latitude are `2π(x+0.5)/W−π` and `π/2−π(y+0.5)/H`; planar IoU is not native spherical-region IoU.
 
-## Sextant
+<a name="sextant"></a>
+
+## 03 · Sextant
+
+**Refine localization. Preserve the tracker.**
 
 ![Sextant architecture at its original aspect ratio: frozen tracker, query readout, angular decoder and labels-only branch](assets/sextant_method.png)
 
@@ -177,7 +176,7 @@ A frozen detector supplies a **256D query**. LayerNorm applies to that query alo
 
 Sextant is not a second identity model. The S-trained model uses the **matching source detector query checkpoint**; it cannot simply accept an equally sized HAT or MASA vector. The diagram above is exported from the paper PDF without changing its width/height ratio.
 
-## Quick start
+### Quick start
 
 ```bash
 python -m venv .venv
@@ -196,7 +195,7 @@ panoped-sextant apply --bank /path/to/prediction_bank.npz \
 
 This package exposes the readout and a framework-neutral bank interface; MOTIP/HAT, upstream detector weights and benchmark RGB are **not** included. The experiment-specific bank exporter and frozen checkpoint manifests still need a clean release adapter; this release is not a one-command reproduction of every paper table. See the [paper](https://arxiv.org/abs/2610.08826) for the complete experimental setup and the [project overview](https://zhuqinfeng1999.github.io/PanoPed/#method) for the architecture.
 
-## Integration contract
+### Integration contract
 
 | Array | Shape | Purpose |
 |:---|:---|:---|
@@ -211,7 +210,20 @@ Training uses sequence-uniform sampling, batch 256, 25,000 updates, AdamW (`3e-4
 
 For other trackers, install official upstream MOTIP/HAT repositories and weights under their own terms. Record detector/checkpoint SHA-256, preprocessing, thresholds, frame rate and resolution; do not redistribute their implementations or pretrained weights under this repository license.
 
-## Evaluation protocols
+<a name="evaluation-protocols"></a>
+
+## 04 · Evaluation
+
+### Paired results
+
+| Setting | Ordinary readout | + Sextant | Metric |
+|:---|---:|---:|:---|
+| PanoPed-S TEST · MOTIP | 47.30 | **49.49 / 49.47** | HOTA ↑ · seeds 42 / 43 |
+| S → R Support-Auto · HAT | 31.71 | **32.85** | HOTA ↑ · seed 42 |
+
+The S result compares against the strongest ordinary MOTIP baseline. The source-only Support-Auto result compares the same HAT stream without real-label fitting. **These are separate trackers and evaluation targets, not a combined leaderboard.**
+
+### Protocol definitions
 
 | Protocol | Training / selection | Held-out evaluation | Reporting rule |
 |:---|:---|:---|:---|
@@ -221,19 +233,27 @@ For other trackers, install official upstream MOTIP/HAT repositories and weights
 
 Use the same frozen region evaluator and all 19 IoU thresholds for a paired comparison. Pool raw counts rather than averaging sequence HOTA percentages. Keep every false positive. Localization changes may alter IDF1 through changed evaluation matches, **without** changing identity decisions. A source-only readout can still sit on a tracker with external pretraining; “source-only” refers to the readout's real-label fit.
 
-## Video and gallery
+## 05 · Resources
 
-▶️ [Watch the 59-second video introduction](assets/intro.mp4). Its opening drone takeoff and quadruped walk are traceable **third-person UE re-renders**, not frames from the released tracking sequences. Released ERP RGB and annotations follow; real footage begins with the multi-level R-03 plaza. The title and closing cards show the project page and repository URLs. The instrumental track is code-synthesized for this preview.
+### Video and gallery
+
+[Watch the 59-second film on the project website ↗](https://zhuqinfeng1999.github.io/PanoPed/#overview) · [Open video file](assets/intro.mp4)
+
+Its opening drone takeoff and quadruped walk are traceable **third-person UE re-renders**, not frames from the released tracking sequences. Released ERP RGB and annotations follow; real footage begins with the multi-level R-03 plaza. The title and closing cards show the project page and repository URLs. The instrumental track is code-synthesized for this preview.
 
 [![Real panoramic examples with automatic visible-support overlays](assets/real_overview.jpg)](https://zhuqinfeng1999.github.io/PanoPed/#scenes)
 
 The real examples are consented research footage. Automatic Support-Auto overlays are identified as predictions. Video and gallery do not replace the release manifests or full evaluation protocol.
 
-## Repository map
+### Repository map
+
+<details>
+<summary>Package, assets and tests</summary>
 
 ```text
 PanoPed/
 ├── README.md                 all release, format, license and integration guidance
+├── CITATION.cff              GitHub citation metadata
 ├── LICENSE                   repository code/text: CC BY-NC-SA 4.0
 ├── pyproject.toml            Sextant package and CLI
 ├── assets/                   publication figures, gallery, introduction video
@@ -243,7 +263,11 @@ PanoPed/
 └── tests/                    zero-residual, seam and bank-contract checks
 ```
 
-## Data licenses
+</details>
+
+<a name="data-licenses"></a>
+
+### License & responsible use
 
 **The repository's [CC BY-NC-SA 4.0 license](LICENSE) applies to repository-authored code and text only. It does not relicense dataset pixels, participant recordings, third-party assets, baseline code or model weights.** CC BY-NC-SA 4.0 is a noncommercial Creative Commons license, not an OSI-approved open-source software license.
 
@@ -255,7 +279,9 @@ PanoPed/
 
 **Both S and R licenses require access to be restricted to users who accept their terms; commercial use, sublicensing and sale require separate written permission.** Read the exact `LICENSE` inside each package before use. A shareable folder URL alone is not consent or a change of license; public rollout must enforce the stated access condition or obtain an author-approved license revision.
 
-## Citation and contact
+<a name="citation-and-contact"></a>
+
+## 06 · Citation
 
 If you use PanoPed or Sextant, please cite the [paper](https://arxiv.org/abs/2610.08826) and identify the dataset name and release version. [Download the BibTeX file](assets/panoped.bib), or use GitHub's **Cite this repository** entry.
 
